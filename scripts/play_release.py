@@ -19,7 +19,8 @@ Usage:
         # over from <from>
   play_release.py screenshots <lang> [--dry-run]
         # replaces the <lang> listing's phone screenshots with
-        # play/screenshots/<lang>/*.png in file-name order (2-8 images)
+        # play/screenshots/<lang>/*.png in file-name order (2-8 images);
+        # en-GB uses the en-US folder
   play_release.py listing <lang> [--dry-run]
         # uploads play/listing/<lang>/{title,short_description,full_description}.txt
         # as the store listing for <lang> (e.g. cs-CZ, en-US); diffs against the
@@ -194,12 +195,14 @@ def cmd_listing(lang, dry_run=False):
 
 
 SHOTS_DIR = os.path.join(os.path.dirname(__file__), os.pardir, "play", "screenshots")
+SHOT_FOLDERS = {"en-GB": "en-US"}   # a listing language → the screenshot folder it shares
 
 
 def cmd_screenshots(lang, dry_run=False):
     """Replaces the <lang> listing's phone screenshots with
-    play/screenshots/<lang>/*.png, in file-name order (Play allows 2-8)."""
-    d = os.path.join(SHOTS_DIR, lang)
+    play/screenshots/<lang>/*.png, in file-name order (Play allows 2-8).
+    en-GB has no folder of its own: it uses en-US (SHOT_FOLDERS)."""
+    d = os.path.join(SHOTS_DIR, SHOT_FOLDERS.get(lang, lang))
     files = sorted(f for f in os.listdir(d) if f.endswith(".png"))
     if not 2 <= len(files) <= 8:
         sys.exit(f"ERROR: {len(files)} screenshots in {d}; Play wants 2-8")

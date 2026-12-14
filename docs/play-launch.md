@@ -82,3 +82,17 @@ with `play_release.py screenshots <lang>`. Play accepted 1080×2400.
   then `cmd statusbar expand-notifications`.
 - Set: countdown, live map with a tapped vehicle card, expanded notification,
   dark map + dark list (Tmavý + Černá), Růžová theme, theme sheet.
+
+**Since 2026-12-13 (store listing rework, matching iOS 2.8):** masters in `play/screenshots/masters/<lang>/`,
+captioned by `scripts/caption_screenshots.py` into `play/screenshots/<lang>/` (1080×1920, teal band, lifted
+callouts on the countdown banner and the notification; en-GB uses en-US). Set: Praha list, countdown,
+city sheet (cropped so all ten cities show), expanded notification, live map (day network), pink theme
+with the mascot rain. Lessons from that run:
+- `adb emu geo fix` reported OK but the API 35 AVD kept its US fix; pick Praha by hand in "Vybrat město"
+  (the app keeps a manual pick when GPS is too far).
+- `settings put system system_locales` kept reverting to en-US; switching in Settings → Languages
+  (add Čeština, then remove English) sticks. Then `pkill -f com.android.systemui` so the shade's date
+  is localized too.
+- Snooze keys contain `|`: quote the whole command, `adb shell "cmd notification snooze --for 3600000 '<key>'"`.
+- Rain: four taps on "Déšť"/"Rain", capture ~1.5 s later (the Android rain falls slower than iOS's).
+- The foreign-SIM notice's × has no label; tap it by position.
