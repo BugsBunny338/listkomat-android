@@ -1,6 +1,9 @@
 package cz.flipcom.listkomat.ui
 
 import android.Manifest
+import android.app.Activity
+import android.content.Context
+import android.content.ContextWrapper
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
@@ -114,16 +117,31 @@ fun ListkomatApp(viewModel: AppViewModel) {
         }
     }
 
+    // The third sent ticket asks for a Play rating (RatingPrompt), after the
+    // notification-permission answer so the two never stack. The launcher
+    // answers at once, without a dialog, once the permission is decided.
+    // Saveable: a rotation while the permission dialog is up recreates the
+    // activity, and the answer is delivered to the new launcher.
+    var rateAfterNotifPermission by rememberSaveable { mutableStateOf(false) }
+    val requestRating = { context.findActivity()?.let(PlayRating::request) }
     val notifPermission = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission()) { granted ->
         // The ongoing notification was posted (and dropped) before the
         // permission existed; post it again now that it does.
         if (granted) viewModel.refreshOngoing()
+        if (rateAfterNotifPermission) {
+            rateAfterNotifPermission = false
+            requestRating()
+        }
     }
     val confirmPurchase = {
-        viewModel.purchaseConfirmed()
+        val askForRating = viewModel.purchaseConfirmed()
         if (Build.VERSION.SDK_INT >= 33) {
+            // Only ever set here: a second, no-op confirm must not clear it.
+            if (askForRating) rateAfterNotifPermission = true
             notifPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+        } else if (askForRating) {
+            requestRating()
         }
     }
 
@@ -342,6 +360,13 @@ fun ListkomatApp(viewModel: AppViewModel) {
             null -> {}
         }
     }
+}
+
+/** The Activity behind a Compose context (it may be wrapped). */
+private tailrec fun Context.findActivity(): Activity? = when (this) {
+    is Activity -> this
+    is ContextWrapper -> baseContext.findActivity()
+    else -> null
 }
 
 /** Taps on a city's rows count only this long after it appeared. */

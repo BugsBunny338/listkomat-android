@@ -23,6 +23,7 @@ import cz.flipcom.listkomat.model.NearestCity
 import cz.flipcom.listkomat.model.PendingTicket
 import cz.flipcom.listkomat.model.Purchase
 import cz.flipcom.listkomat.model.PurchaseHandoff
+import cz.flipcom.listkomat.model.RatingPrompt
 import cz.flipcom.listkomat.model.Ticket
 import cz.flipcom.listkomat.model.TicketCatalog
 import cz.flipcom.listkomat.model.TicketTimeline
@@ -69,6 +70,12 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     private val statePrefs =
         app.getSharedPreferences(STATE_PREFS, Context.MODE_PRIVATE)
+
+    private val ratingPrompt = RatingPrompt(object : RatingPrompt.Counter {
+        override var sentTickets: Int
+            get() = statePrefs.getInt(SENT_TICKETS_KEY, 0)
+            set(value) { statePrefs.edit().putInt(SENT_TICKETS_KEY, value).apply() }
+    })
 
     /** The last manual pick, persisted only as the fallback for when GPS
      *  can't deliver ([CitySelection]). Builds before the rule persisted the
@@ -246,9 +253,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     fun handOffFailed() = handoff.failed()
     fun handOffFailureAcknowledged() { handoff.resolved() }
 
-    /** User confirmed they sent the SMS — start the validity countdown. */
-    fun purchaseConfirmed() {
-        val asked = handoff.resolved() ?: return
+    /** User confirmed they sent the SMS — start the validity countdown.
+     *  Returns true when this send should ask for a Play rating ([RatingPrompt]). */
+    fun purchaseConfirmed(): Boolean {
+        val asked = handoff.resolved() ?: return false
         val pending = asked.pending
         val ticket = ActiveTicket(
             cityKey = pending.cityKey,
@@ -260,6 +268,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             ),
         )
         tickets.start(ticket)
+        return ratingPrompt.recordSentTicket()
     }
 
     fun purchaseDismissed() {
@@ -281,5 +290,6 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         const val THEME_KEY = "theme_id"
         private const val PICKED_CITY_KEY = "selected_city"
         private const val OVERRIDE_SEEN_AT_KEY = "selected_city_at"
+        private const val SENT_TICKETS_KEY = "sent_ticket_count"
     }
 }
