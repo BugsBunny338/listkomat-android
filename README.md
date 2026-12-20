@@ -115,3 +115,6 @@ started in August 2026. Version 1.0 went live on Google Play on 19 November 2026
 
 [MIT](LICENSE). The Alte Haas Grotesk font in `app/src/main/res/font/` is freeware by Yann
 Le Coroller under its own terms ([AlteHaasGrotesk-LICENSE.txt](AlteHaasGrotesk-LICENSE.txt)).
+
+The MIT licence covers the source code. The Lístkomat name, app icon and store artwork are not
+licensed for reuse: if you publish your own build, please give it a different name and icon.
