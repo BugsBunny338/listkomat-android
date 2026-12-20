@@ -110,3 +110,8 @@ export JAVA_HOME=/opt/homebrew/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home
 Built because friends asked for an Android version
 ([listkomat-ios#5](https://github.com/BugsBunny338/listkomat-ios/issues/5)),
 started in August 2026. Version 1.0 went live on Google Play on 19 November 2026.
+
+## Licence
+
+[MIT](LICENSE). The Alte Haas Grotesk font in `app/src/main/res/font/` is freeware by Yann
+Le Coroller under its own terms ([AlteHaasGrotesk-LICENSE.txt](AlteHaasGrotesk-LICENSE.txt)).
