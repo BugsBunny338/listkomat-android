@@ -1,1 +1,1 @@
-Plynulejší déšť maskotů (při vypnutých animacích se nespustí) a u měst bez živé mapy to aplikace nově řekne pod seznamem lístků.
+Lístkomat teď můžete ohodnotit přímo v aplikaci. Zeptá se jen jednou, po třetí odeslané jízdence. Hodnocení pomáhá dalším cestujícím aplikaci najít.

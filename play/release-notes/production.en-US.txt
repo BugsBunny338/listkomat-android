@@ -1,1 +1,1 @@
-A smoother mascot rain (it stays off when animations are turned off), and cities without a live map now say so under the ticket list.
+You can now rate Lístkomat right in the app. It asks only once, after your third sent ticket. Ratings help more riders find the app.
