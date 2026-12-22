@@ -15,8 +15,8 @@ android {
         applicationId = "cz.flipcom.listkomat"
         minSdk = 26
         targetSdk = 36
-        versionCode = 9
-        versionName = "1.1"
+        versionCode = 10
+        versionName = "1.2"
     }
 
     // Upload-key signing from the gitignored keystore.properties (absent on
